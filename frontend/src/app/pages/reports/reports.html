@@ -1,0 +1,50 @@
+<section>
+  <h2>Reportes de evaluación</h2>
+
+  @if (error) {
+    <div class="error">
+      {{ error }}
+    </div>
+  }
+
+  <div class="chart-box">
+    <canvas
+      baseChart
+      [data]="barChartData"
+      [options]="barChartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+
+  <h3>Detalle por carrera y semestre</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Carrera</th>
+        <th>Año</th>
+        <th>Semestre</th>
+        <th>Promedio</th>
+        <th>Total evaluaciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of reports; track $index) {
+        <tr>
+          <td>{{ item.career__name }}</td>
+          <td>{{ item.year }}</td>
+          <td>{{ item.semester }}</td>
+          <td>
+            @if (item.average_grade) {
+              {{ item.average_grade | number:'1.1-1' }}
+            } @else {
+              Sin evaluaciones
+            }
+          </td>
+          <td>{{ item.total_evaluations }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

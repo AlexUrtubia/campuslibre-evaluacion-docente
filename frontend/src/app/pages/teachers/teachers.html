@@ -1,0 +1,37 @@
+<section>
+  <h2>Evaluación general de docentes</h2>
+
+  @if (error) {
+    <div class="error">
+      {{ error }}
+    </div>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Docente</th>
+        <th>Promedio general</th>
+        <th>Total evaluaciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (teacher of teachers; track teacher.id) {
+        <tr>
+          <td>{{ teacher.name }}</td>
+
+          <td>
+            @if (teacher.average_grade) {
+              {{ teacher.average_grade | number:'1.1-1' }}
+            } @else {
+              Sin evaluaciones
+            }
+          </td>
+
+          <td>{{ teacher.total_evaluations }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
