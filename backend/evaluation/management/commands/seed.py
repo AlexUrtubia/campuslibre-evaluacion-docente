@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
+from django.db import connection
 from evaluation.models import Career, Student, Teacher, Course, Enrollment, Evaluation
-
 
 class Command(BaseCommand):
     help = 'Carga datos iniciales de prueba para CampusLibre'
@@ -14,6 +14,14 @@ class Command(BaseCommand):
         Student.objects.all().delete()
         Teacher.objects.all().delete()
         Career.objects.all().delete()
+
+        with connection.cursor() as cursor:
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_evaluation'")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_enrollment'")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_course'")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_student'")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_teacher'")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='evaluation_career'")
 
         self.stdout.write('Creando carreras...')
 
